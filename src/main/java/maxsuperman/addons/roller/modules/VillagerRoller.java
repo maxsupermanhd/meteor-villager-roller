@@ -37,6 +37,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -111,7 +112,8 @@ public class VillagerRoller extends Module {
     private final Setting<List<SoundEvent>> sound = sgSound.add(new SoundEventListSetting.Builder()
         .name("sound-to-play")
         .description("Sound that will be played when desired trade is found if enabled")
-        .defaultValue(Collections.singletonList(SoundEvents.AMETHYST_CLUSTER_BREAK))
+        .defaultValue(Collections.singletonList(
+            SoundEvents.AMETHYST_CLUSTER.breakSound().map(Holder::value).orElseThrow()))
         .build()
     );
 
@@ -742,7 +744,8 @@ public class VillagerRoller extends Module {
                     }
                     toggle();
                     if (enablePlaySound.get() && !sound.get().isEmpty()) {
-                        mc.getSoundManager().play(SimpleSoundInstance.forUI(sound.get().get(0),
+                        mc.getSoundManager().play(SimpleSoundInstance.forUI(
+                            BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound.get().get(0)),
                             soundPitch.get().floatValue(), soundVolume.get().floatValue()));
                     }
                     if (disconnectIfFound.get()) {
