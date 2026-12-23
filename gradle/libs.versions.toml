@@ -1,17 +1,17 @@
 [versions]
-mod-version = "1.4.21"
+mod-version = "1.4.22"
 
 # Fabric (https://fabricmc.net/develop)
 jdk = "25"
-minecraft = "26.3"
-fabric-loader = "0.19.5"
+minecraft = "26.4.1"
+fabric-loader = "0.20.1"
 
 # Plugins
 # Loom (https://github.com/FabricMC/fabric-loom)
-loom = "1.18-SNAPSHOT"
+loom = "1.20-SNAPSHOT"
 
 # Meteor (https://github.com/MeteorDevelopment/meteor-client)
-meteor = "26.3-SNAPSHOT"
+meteor = "26.4.1-SNAPSHOT"
 
 [libraries]
 # Fabric base
